@@ -40,6 +40,11 @@ export function GeetestPage() {
     }
   }
 
+  function handleOtpSent() {
+    toast.success('验证码已发送至您的手机号')
+    navigate('/login/miyoushe/mobile', { replace: true, state: { otpSent: true } })
+  }
+
   function handleV3Success(validate: GeetestV3Validate) {
     setCaptchaState('verifying')
     geetestCallbackMutation.mutate(
@@ -52,7 +57,10 @@ export function GeetestPage() {
       },
       {
         onSuccess: (data) =>
-          handleLoginFlowResponse(data, navigate, { geetestPurpose: 'email_verify' }),
+          handleLoginFlowResponse(data, navigate, {
+            geetestPurpose: 'email_verify',
+            onVerifyOtp: handleOtpSent,
+          }),
         onError: (err) => {
           const message = err instanceof Error ? err.message : t('geetest_failed')
           toast.error(message)
@@ -75,7 +83,10 @@ export function GeetestPage() {
       },
       {
         onSuccess: (data) =>
-          handleLoginFlowResponse(data, navigate, { geetestPurpose: 'email_verify' }),
+          handleLoginFlowResponse(data, navigate, {
+            geetestPurpose: 'email_verify',
+            onVerifyOtp: handleOtpSent,
+          }),
         onError: (err) => {
           const message = err instanceof Error ? err.message : t('geetest_failed')
           toast.error(message)

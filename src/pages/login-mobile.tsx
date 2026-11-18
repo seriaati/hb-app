@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Smartphone } from 'lucide-react'
 import { useMobileSendOtp, useMobileVerify } from '@/hooks/use-login'
 import { handleLoginFlowResponse } from '@/lib/login-flow'
+import { useLoginStore } from '@/stores/login-store'
 import { LoginLayout } from '@/components/layout/login-layout'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -13,11 +14,15 @@ const ACCENT = 'oklch(0.48 0.16 265)'
 
 export function LoginMobilePage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const sendOtp = useMobileSendOtp()
   const verifyOtp = useMobileVerify()
-  const [mobile, setMobile] = useState('')
+  const mobile = useLoginStore((s) => s.mobile)
+  const setMobile = useLoginStore((s) => s.setMobile)
   const [otp, setOtp] = useState('')
-  const [otpSent, setOtpSent] = useState(false)
+  const [otpSent, setOtpSent] = useState(
+    (location.state as { otpSent?: boolean } | null)?.otpSent ?? false,
+  )
 
   function handleSendOtp(e: React.FormEvent) {
     e.preventDefault()
