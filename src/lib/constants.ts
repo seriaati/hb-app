@@ -162,6 +162,7 @@ export const GAME_NAMES: Record<string, string> = {
   honkai3rd: 'Honkai Impact 3rd',
   nap: 'Zenless Zone Zero',
   tot: 'Tears of Themis',
+  hyg: 'Petit Planet',
 }
 
 export const GAME_ICONS: Record<string, string> = {
@@ -170,6 +171,7 @@ export const GAME_ICONS: Record<string, string> = {
   honkai3rd: '/images/honkai3rd.png',
   nap: '/images/nap.png',
   tot: '/images/tot.png',
+  hyg: '/images/hyg.png',
 }
 
 export const RARITY_COLORS: Record<number, string> = {
