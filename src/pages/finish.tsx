@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { useAvailableAccounts, useSubmitAccounts } from '@/hooks/use-accounts'
 import { handleLoginFlowResponse } from '@/lib/login-flow'
 import { AccountCard } from '@/components/accounts/account-card'
-import { SponsorDialog } from '@/components/accounts/sponsor-dialog'
+import { SponsorDialog, type SponsorDialogReason } from '@/components/accounts/sponsor-dialog'
+import { getApiErrorCode } from '@/api/client'
 import { PageContainer } from '@/components/layout/page-container'
 import { LoadingSpinner } from '@/components/layout/loading-spinner'
 import { Button } from '@/components/ui/button'
@@ -18,6 +19,7 @@ export function FinishPage() {
   const submitAccounts = useSubmitAccounts()
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [showSponsor, setShowSponsor] = useState(false)
+  const [sponsorReason, setSponsorReason] = useState<SponsorDialogReason>('account_limit')
 
   useEffect(() => {
     if (data?.status === 'device_info_required') {
@@ -41,9 +43,11 @@ export function FinishPage() {
         onSuccess: (result) => {
           handleLoginFlowResponse(result, navigate)
         },
-        onError: (err) => {
-          // The only 403 from this endpoint is the free-user account limit
+        onError: async (err) => {
+          // Both 403s from this endpoint are sponsor perks: the account limit and early-access games
           if (err instanceof HTTPError && err.response.status === 403) {
+            const code = await getApiErrorCode(err)
+            setSponsorReason(code === 'sponsor_only_game' ? 'sponsor_only_game' : 'account_limit')
             setShowSponsor(true)
             return
           }
@@ -162,7 +166,7 @@ export function FinishPage() {
         </Button>
       </div>
 
-      <SponsorDialog open={showSponsor} onOpenChange={setShowSponsor} />
+      <SponsorDialog open={showSponsor} onOpenChange={setShowSponsor} reason={sponsorReason} />
     </PageContainer>
   )
 }

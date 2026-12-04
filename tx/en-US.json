@@ -437,6 +437,12 @@
     "sponsor_limit_desc": {
         "string": "Free users can add up to 6 accounts. Sponsors can add as many as they want."
     },
+    "sponsor_only_game_title": {
+        "string": "Sponsor early access"
+    },
+    "sponsor_only_game_desc": {
+        "string": "Accounts for newly supported games are sponsor-only for now. Sponsors get early access to new games before they open to everyone."
+    },
     "sponsor_perks_link": {
         "string": "View sponsor perks"
     },

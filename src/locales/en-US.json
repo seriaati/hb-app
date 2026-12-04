@@ -151,6 +151,8 @@
     "complete_desc": "Your accounts have been added to Hoyo Buddy. You can now return to Discord.",
     "sponsor_limit_title": "Account limit reached",
     "sponsor_limit_desc": "Free users can add up to 6 accounts. Sponsors can add as many as they want.",
+    "sponsor_only_game_title": "Sponsor early access",
+    "sponsor_only_game_desc": "Accounts for newly supported games are sponsor-only for now. Sponsors get early access to new games before they open to everyone.",
     "sponsor_perks_link": "View sponsor perks",
     "sponsor_donate_note": "Donate any amount, monthly or one-time, to become a sponsor. You stay a sponsor forever, even after your donation ends.",
     "sponsor_donate": "Donate"
